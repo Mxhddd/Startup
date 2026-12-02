@@ -1858,5 +1858,6 @@
   "web.school.joined": "families have joined",
   "web.school.join": "Join for my child",
   "web.school.meta": "{n} of {goal} families have joined. Join yours.",
-  "web.school.title": "{name} · Pohnch pilot"
+  "web.school.title": "{name} · Pohnch pilot",
+  "driver.van.offNote": "Pohnch has paused this van. Trips and invite links are off until the team switches it back on. WhatsApp us on 0300 1478729."
 }

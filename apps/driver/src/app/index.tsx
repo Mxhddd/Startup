@@ -116,7 +116,8 @@ export default function DriverToday() {
   const firstTime = (d.run.kind === 'morning' ? firstStop?.morning_time : firstStop?.afternoon_time)?.slice(0, 5).replace(/^0/, '');
   const doneCount = d.run.groups.filter((g) => g.state === 'done').length;
   const hasMap = !!(configured && d.van && d.stops.length > 0);
-  const canStart = configured && d.van && d.van.verified_at && !d.dayOff && childCount > 0;
+  // Bug fix (2 Dec): a van the team switched off can't start trips (the server refuses), so no start button.
+  const canStart = configured && d.van && d.van.verified_at && !d.van.switched_off_at && !d.dayOff && childCount > 0;
 
 
   return (
@@ -199,6 +200,7 @@ export default function DriverToday() {
                 </AppText>
                 <VanBadge status={d.van.switched_off_at ? 'off' : d.van.verified_at ? 'verified' : 'waiting'} />
               </View>
+              {d.van.switched_off_at ? <AppText bold color={colors.dangerText} testID="van-off-note">{t('driver.van.offNote')}</AppText> : null}
               {!d.van.verified_at ? <AppText variant="secondary">{t('driver.check.pending')}</AppText> : null}
               {d.week && d.week.done > 0 ? <WeekScore tracked={d.week.tracked} done={d.week.done} /> : null}
               <DriverNotes d={d} />

@@ -116,7 +116,12 @@ export default function Families() {
       ) : null}
 
       {/* v24: families can ask to join before the papers are checked; approving waits for the check. */}
-      <InviteCard onShare={share} link={link} message={`${van.name} · ${t('app.parent.name')}`} note={van.verified_at ? null : t('driver.invite.beforeCheck')} />
+      {/* Bug fix (2 Dec): a switched-off van can't make invite links; say why instead of "something went wrong". */}
+      {van.switched_off_at ? (
+        <AppText bold color={colors.dangerText} testID="van-off-note">{t('driver.van.offNote')}</AppText>
+      ) : (
+        <InviteCard onShare={share} link={link} message={`${van.name} · ${t('app.parent.name')}`} note={van.verified_at ? null : t('driver.invite.beforeCheck')} />
+      )}
       <View style={{ gap: space.sm }}>
         <AppText variant="headline">{t('driver.code.title')}</AppText>
         <TextField label={t('parent.join.codeLabel')} value={code} onChange={setCode} ltr maxLength={12} testID="driver-code" />
